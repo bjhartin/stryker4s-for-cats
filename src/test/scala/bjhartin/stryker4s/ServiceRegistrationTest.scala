@@ -3,7 +3,7 @@ package bjhartin.stryker4s
 import stryker4s.plugin.CustomMutatorPlugin
 
 import java.util.ServiceLoader
-import scala.jdk.CollectionConverters.*
+import scala.collection.JavaConverters.*
 
 class ServiceRegistrationTest extends munit.FunSuite {
   test("registers the Cats Effect and general mutator plugins") {

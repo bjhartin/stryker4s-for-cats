@@ -7,6 +7,14 @@ that uses Stryker4s; no mutator class names or Stryker configuration are require
 
 This project currently targets the unreleased `stryker4s-plugin-api` from the custom plugin work. Change the
 `stryker4s-plugin-api` version in `build.sbt` to the released version once that Stryker4s change is published.
+The source is cross-built for Scala 2.12 and Scala 3.9, matching the Stryker4s runtime rather than the application
+under test. Use the Scala 2.12 artifact with sbt 1.x; use the Scala 3 artifact with the corresponding Scala 3 runtime.
+
+When an sbt 1.x build tests a Scala 2.13 application, select the `_2.12` provider explicitly rather than using `%%`
+in the application build. Add it to the test classpath without transitive dependencies to avoid mixing the provider's
+Scala 2.12 libraries with the application's Scala 2.13 libraries. Stryker4s supplies the provider's API, Cats, and
+Scalameta runtime classes through its parent classloader. The provider and Stryker4s versions must be built and
+tested together.
 
 ## Included mutators
 
@@ -33,8 +41,8 @@ This project currently targets the unreleased `stryker4s-plugin-api` from the cu
 
 ```bash
 # stryker4s-plugin-api is not released yet; publish it from a Stryker4s checkout first
-(cd ../stryker4s && sbt 'set ThisBuild / version := "0.0.0-DEV"; pluginApi/publishLocal')
-sbt test
+(cd ../stryker4s && sbt 'set ThisBuild / version := "0.0.0-DEV"; pluginApi/publishLocal; pluginApi2_12/publishLocal')
+sbt '+testFull'
 ```
 
 The project is intentionally independent from the Stryker4s repository so it can be published and versioned
