@@ -14,7 +14,6 @@ class CatsEffectMutatorPlugin extends CustomMutatorPlugin {
     new SequencingRemovalMutator,
     new TimeoutRemovalMutator,
     new GetOrElseMutator,
-    new ParallelSequentialSwapMutator,
     new ResourceFinalizerMutator,
     new RefUpdateMutator,
     new SleepRemovalMutator

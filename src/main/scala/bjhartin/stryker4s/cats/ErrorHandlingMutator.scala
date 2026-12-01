@@ -47,8 +47,8 @@ class ErrorHandlingMutator extends CustomMutator {
     * A type application (`effect.rethrow[Int]`) is treated the same way, since dropping only the selection would
     * likewise strand the type arguments, as in `effect[Int]`. Suppressing the mutant loses a little mutation coverage
     * for explicitly type-applied combinators, which is preferable to emitting one that cannot compile. Note this is
-    * only a hazard because this mutator *removes* the combinator; a mutator that renames it in place (as
-    * `ParallelSequentialSwapMutator` does) leaves the type application correctly attached and needs no such guard.
+    * only a hazard because this mutator *removes* the combinator; a mutator that renames it in place leaves the type
+    * application correctly attached and needs no such guard.
     */
   private def isAppliedTo(term: Term): Boolean =
     term.parent.exists {
