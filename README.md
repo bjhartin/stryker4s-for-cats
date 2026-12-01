@@ -45,5 +45,11 @@ tested together.
 sbt '+testFull'
 ```
 
+The `PR tests` GitHub Actions workflow runs the same cross-version tests on every pull request.
+Until the API is released, it first publishes both API artifacts locally from a pinned revision of
+`bjhartin/stryker4s`. Update that revision when updating the API dependency.
+To prevent merging failing tests, configure the target branch's protection rule or ruleset to require
+the `SBT tests` status check before merging.
+
 The project is intentionally independent from the Stryker4s repository so it can be published and versioned
 separately.

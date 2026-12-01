@@ -1,0 +1,39 @@
+name: PR tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: SBT tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.3.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4.8.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: sbt/setup-sbt@v1.1.13
+
+      - name: Check out unreleased Stryker4s API
+        uses: actions/checkout@v4.3.1
+        with:
+          repository: bjhartin/stryker4s
+          ref: 4d40cb7051230904fc652afc431345cce8708d2b
+          path: .stryker4s
+          persist-credentials: false
+
+      - name: Publish Stryker4s API locally
+        working-directory: .stryker4s
+        run: sbt --batch 'set ThisBuild / version := "0.0.0-DEV"; pluginApi/publishLocal; pluginApi2_12/publishLocal'
+
+      - name: Run tests for all supported Scala versions
+        run: sbt --batch '+testFull'
