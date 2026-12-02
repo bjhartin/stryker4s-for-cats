@@ -14,5 +14,8 @@ class ServiceRegistrationTest extends munit.FunSuite {
       Set("bjhartin.stryker4s.cats.CatsEffectMutatorPlugin", "bjhartin.stryker4s.general.GeneralMutatorPlugin")
     )
     assert(plugins.forall(_.mutators.nonEmpty))
+    assert(
+      !plugins.flatMap(_.mutators).exists(_.getClass.getSimpleName == "ParallelSequentialSwapMutator")
+    )
   }
 }

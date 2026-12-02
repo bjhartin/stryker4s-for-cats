@@ -22,7 +22,6 @@ tested together.
 
 - Cats Effect conditional effects
 - Error handling and fallback combinators
-- Sequential/parallel sequencing
 - Timeouts and sleeps
 - `Option.getOrElse`
 - `Resource` finalizers
